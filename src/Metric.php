@@ -142,6 +142,15 @@ class Metric extends MetricInterface
         if (strpos(strtolower($errorMessage), "css: unrecognized at-rule “@layer”") !== false) {
             return true;
         }
+        if (strpos(strtolower($errorMessage), "css: “width”: unknown dimension.") !== false) {
+            return true;
+        }
+        if (strpos(strtolower($errorMessage), "css: “container-type”: property “container-type” doesn't exist.") !== false) {
+            return true;
+        }
+        if (strpos(strtolower($errorMessage), "css: “margin-inline”: parse error.") !== false) {
+            return true;
+        }
 
         // This is unneeded and gunks things up making real errors hard to find
         if (strpos(strtolower($errorMessage), "attribute “inkscape:connector-curvature” not allowed on element “path” at this point.") !== false) {
